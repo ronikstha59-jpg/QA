@@ -1,0 +1,7 @@
+1. Introduction of QA and Project
+2. kun kun type test
+3. Annomtaions , Assertions and Locators how it works
+4. playwright ko defualt ki CSSselectors
+5. problem haru k k aayo
+6. manual testing ma kk padyo
+7. automate garesi k sajilo garyo
