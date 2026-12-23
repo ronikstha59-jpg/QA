@@ -66,3 +66,28 @@ test('edit a contact first name', async ({ page }) => {
     await contact.editContact(updatedContact);
     await contact.verifyContactDetails(updatedContact);
 });
+test('Contact Delete Test', async ({ page, request }) => {
+        const Data = {
+            firstName: "Manoj",
+            lastName: "Shrestha",
+            dob: "2004-01-01",
+            email: "manoj@gmail.com",
+            phone: "9876512345",
+            address: "Kathmandu",
+            city: "Kathmandu",
+            state: "Bagmati",
+            postal: "12345",
+            country: "Nepal"
+        };
+
+        const contact = new ContactPage(page);
+
+        const accessToken = await authenticateUser(testData.validUser.Email, testData.validUser.Password, { request });
+        await createEntity(Data, accessToken, '/contacts', { request });
+        await page.reload();
+
+        await contact.viewContact(Data.firstName, Data.lastName);
+        const id = await getEntity(accessToken, '/contacts', '200', { request });
+
+        await contact.deleteContact();
+    });
